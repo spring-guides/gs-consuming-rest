@@ -9,7 +9,7 @@ RESTful web service.
 
 == What You Will Build
 
-You will build an application that uses Spring's `RestTemplate` to retrieve a random
+You will build an application that uses Spring's `RestClient` to retrieve a random
 Spring Boot quotation at http://localhost:8080/api/random.
 
 == What You Need
@@ -54,13 +54,13 @@ If you request that URL through a web browser or curl, you receive a JSON docume
 that looks something like this:
 
 ====
-[source,java,tabsize=2script]
+[source,json]
 ----
 {
-   type: "success",
-   value: {
-      id: 10,
-      quote: "Really loving Spring Boot, makes stand alone Spring apps easy."
+   "type": "success",
+   "value": {
+      "id": 10,
+      "quote": "Really loving Spring Boot, makes stand alone Spring apps easy."
    }
 }
 ----
@@ -135,7 +135,7 @@ Now you need to add a few other things to the `ConsumingRestApplication` class t
 show quotations from our RESTful source. You need to add:
 
 * A logger, to send output to the log (the console, in this example).
-* A `CommandLineRunner` that builds a `RestClient` instance with the auto-configured `RestClient.Builder`
+* An `ApplicationRunner` that builds a `RestClient` instance with the auto-configured `RestClient.Builder`
  and uses it to fetch our quotation on startup.
 
 The following listing shows the finished `ConsumingRestApplication` class:
